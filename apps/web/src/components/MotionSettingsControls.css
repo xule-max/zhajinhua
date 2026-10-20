@@ -1,0 +1,7 @@
+.motion-settings-controls { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 12px 0; color: #e9dfbd; font-size: 14px; }
+.motion-settings-controls > div { display: flex; gap: 6px; }
+.motion-settings-controls button { min-height: 44px; min-width: 66px; padding: 0 12px; border: 1px solid #d5b46b66; border-radius: 9px; background: #17392e; color: #e9dfbd; cursor: pointer; }
+.motion-settings-controls button[aria-pressed="true"] { background: #715627; border-color: #d5b46b; color: #fff2cd; }
+.motion-settings-controls small { grid-column: 1 / -1; color: #b8c3ac; font-size: 12px; }
+.motion-simple *, .motion-simple *::before, .motion-simple *::after { animation: none !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+.motion-simple .seat-turn-ring { opacity: .6; }

@@ -1,0 +1,17 @@
+.room-history--grouped .room-history-rounds { display: grid; gap: 8px; max-height: min(360px, 45dvh); overflow-y: auto; overscroll-behavior: contain; padding: 2px 2px 6px; }
+.room-history--grouped .room-history-round { min-width: 0; border: 1px solid #b4cdb32b; border-radius: 10px; background: #081f19; }
+.room-history--grouped .room-history-round--current { border-color: #d6b87559; background: #102b21; }
+.room-history--grouped .room-history-round > summary { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 8px 12px; list-style: none; color: #e6e8da; }
+.room-history--grouped .room-history-round > summary::-webkit-details-marker { display: none; }
+.room-history--grouped .room-history-round > summary::before { content: ''; width: 6px; height: 6px; flex-shrink: 0; border-right: 1.5px solid #b9cabc; border-bottom: 1.5px solid #b9cabc; transform: rotate(-45deg); }
+.room-history--grouped .room-history-round[open] > summary::before { transform: rotate(45deg); }
+.room-history--grouped .room-history-round > summary > span { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.room-history--grouped .room-history-round strong { font-size: 13px; font-weight: 600; }
+.room-history--grouped .room-history-round em { padding: 2px 5px; border-radius: 4px; color: #efd596; background: #aa843326; font-size: 11px; font-style: normal; }
+.room-history--grouped .room-history-round small { color: #9fb2a6; font-size: 12px; white-space: nowrap; }
+.room-history.room-history--grouped .room-history-round ol { max-height: none; max-width: none; overflow: visible; margin: 0 12px 8px; padding: 0; border-top: 1px solid #bed0ba18; border-radius: 0; background: transparent; list-style: none; }
+.room-history--grouped .room-history-round li { padding: 9px 1px; color: #dce4db; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.room-history--grouped .room-history-round li + li { border-top: 1px solid #bed0ba10; }
+.room-history--grouped .room-history-round summary:focus-visible { outline: 2px solid #ebc978; outline-offset: 2px; border-radius: 8px; }
+.room-history--grouped .room-history-empty { padding: 10px 12px; margin: 0; color: #a6b9aa; font-size: 13px; background: #081f19; border-radius: 8px; }
+@media (max-width: 600px) { .room-history--grouped .room-history-rounds { max-height: 42dvh; } }

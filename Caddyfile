@@ -1,0 +1,16 @@
+{
+  log {
+    output stdout
+    format json
+  }
+}
+
+{$DOMAIN:localhost} {
+  encode gzip zstd
+
+  # Socket.IO upgrades to WebSocket automatically through reverse_proxy.
+  reverse_proxy /socket.io/* server:3000
+  reverse_proxy /api/* server:3000
+  reverse_proxy /health server:3000
+  reverse_proxy web:80
+}

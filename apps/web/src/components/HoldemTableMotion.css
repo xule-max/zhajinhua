@@ -1,0 +1,42 @@
+.holdem-motion-overlay { position: fixed; inset: 0; z-index: 75; overflow: hidden; pointer-events: none; user-select: none; contain: layout style; }
+.holdem-motion-overlay *, .holdem-motion-overlay *::before, .holdem-motion-overlay *::after { box-sizing: border-box; pointer-events: none; }
+.holdem-motion-event { display: contents; }
+.holdem-motion-card { position: absolute; top: 0; left: 0; width: 32px; height: 45px; display: grid; place-items: center; border: 1px solid #e9ca7e; border-radius: 4px; color: #e9cb84; background: repeating-linear-gradient(45deg, #d9c1780e 0 1px, transparent 1px 5px), linear-gradient(140deg, #2b6150, #103b2d 70%); box-shadow: 0 3px 10px #00100ccc, inset 0 0 0 2px #143528; transform-origin: center; will-change: transform, opacity; }
+.holdem-motion-card::before { content: ''; position: absolute; inset: 4px; border: 1px solid #dbc07a70; border-radius: 3px; }
+.holdem-motion-card::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; background: linear-gradient(120deg, transparent 35%, #f2df9d25 49%, transparent 65%); }
+.holdem-motion-card > span { font-size: 19px; line-height: 1; text-shadow: 0 1px 2px #0006; }
+.holdem-motion-card--fold { filter: saturate(.75); }
+.holdem-motion-chip { position: absolute; top: 0; left: 0; width: 14px; height: 14px; display: grid; place-items: center; border: 1px solid #fff0b3; border-radius: 50%; background: conic-gradient(from 15deg, #cb8e33, #f8de89, #b97a24, #f6dc8b, #cb8e33); box-shadow: 0 2px 2px #06170cd9, 0 0 4px #e7c06752, inset 0 0 0 1px #bd872e; will-change: transform, opacity; }
+.holdem-motion-chip > i { width: 8px; height: 8px; border: 1px dashed #eec872; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe6a2, #d8a344 65%, #ac7528); }
+.holdem-motion-chip--allin { box-shadow: 0 2px 2px #06170cd9, 0 0 8px #f3cf7699, inset 0 0 0 1px #bd872e; }
+.holdem-motion-amount { position: absolute; display: flex; align-items: center; gap: 5px; min-height: 24px; max-width: 120px; padding: 3px 8px; translate: -50% -50%; border: 1px solid #cba76599; border-radius: 7px; color: #fff0bb; background: #143b2ef2; box-shadow: 0 3px 12px #0004; font-size: 13px; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.holdem-motion-amount > b { font-weight: 700; }
+.holdem-motion-amount > small { color: #ffe4a1; font-size: 9px; font-weight: 700; letter-spacing: .02em; }
+.holdem-motion-amount--allin { border-color: #ecc374; background: linear-gradient(120deg, #6a4426f5, #3d2c20f5); }
+.holdem-motion-amount--payout { color: #fff3c6; border-color: #eed18a; background: #35503bf5; }
+.holdem-motion-halo { position: absolute; width: 50px; height: 50px; translate: -50% -50%; border: 1px solid #e9cb84b3; border-radius: 50%; background: radial-gradient(circle, #f1d38521 25%, #f1d38508 65%, transparent 72%); box-shadow: 0 0 18px #e5c46b33; }
+.holdem-motion-halo--win { width: 70px; height: 70px; border-color: #ffdf8b; box-shadow: 0 0 26px #e5c46b55; }
+.holdem-motion-spark { position: absolute; left: 0; top: 0; width: 4px; height: 4px; border-radius: 1px; background: #ffe6a4; box-shadow: 0 0 5px #f1ce78; }
+.holdem-motion-win { position: absolute; translate: -50% -50%; padding: 4px 11px; border: 1px solid #ffe5a6; border-radius: 6px; color: #fff1c1; background: linear-gradient(115deg, #7d5724, #b68b40 50%, #755020); box-shadow: 0 0 16px #e5c46b59, inset 0 0 0 2px #6a492755; font-family: Georgia, serif; font-size: 17px; font-style: italic; font-weight: 800; line-height: 1.1; letter-spacing: .08em; text-shadow: 0 1px 2px #32210b; }
+@media (max-width: 420px) { .holdem-motion-amount { font-size: 12px; padding: 3px 6px; } .holdem-motion-win { font-size: 15px; padding: 3px 9px; } }
+
+/* Inlaid club tokens and restrained, directed arrival accents. */
+.holdem-motion-overlay .holdem-motion-chip { border: 0; background: transparent; box-shadow: none; overflow: visible; }
+.holdem-motion-overlay .holdem-motion-chip--allin { filter: drop-shadow(0 0 3px #dfbf7955); }
+.holdem-motion-overlay .holdem-motion-amount { border-color: #c9ad7799; border-radius: 7px; color: #eedcb5; background: linear-gradient(145deg, #243947f5, #0d1c2bf5); box-shadow: 0 4px 12px #0006, inset 0 1px 0 #fff1; }
+.holdem-motion-overlay .holdem-motion-amount--allin { border-color: #c69572; background: linear-gradient(130deg, #6b3b36f5, #311d26f5); }
+.holdem-motion-overlay .holdem-motion-amount--allin small { color: #edc5b5; }
+.holdem-motion-overlay .holdem-motion-amount--payout { border-color: #d9bc85; color: #f2e4c6; }
+.holdem-motion-overlay .holdem-motion-halo { border-color: #d5b986b3; background: radial-gradient(circle, #d9bf8512 20%, transparent 70%); box-shadow: 0 0 12px #c9ad771a; }
+.holdem-motion-overlay .holdem-motion-halo::after { content: ''; position: absolute; inset: -5px; border: 1px dashed #c9ad7766; border-radius: 50%; }
+.holdem-motion-overlay .holdem-motion-halo--win { border-color: #e1c997; box-shadow: 0 0 18px #c9ad772b; }
+.holdem-motion-overlay .holdem-motion-spark { width: 2px; height: 5px; border-radius: 0; background: #e6d2a6; box-shadow: 0 0 3px #c9ad7755; }
+.holdem-motion-overlay .holdem-motion-win { padding: 4px 12px; border-color: #e6cc98; border-radius: 3px 3px 7px 7px; color: #f4e5c1; background: linear-gradient(115deg, #715538, #b3925e 50%, #6e5135); box-shadow: 0 3px 12px #0007, inset 0 1px 0 #fff4; font-style: normal; font-weight: 500; letter-spacing: .1em; }
+.holdem-motion-overlay .holdem-motion-win > b { position: relative; font-weight: 600; }
+.holdem-motion-overlay .holdem-motion-win .club-victory-laurel { width: 112px; height: 48px; }
+.holdem-motion-overlay .holdem-motion-card { border-radius: 0; }
+.holdem-motion-overlay .holdem-motion-card::after { background: linear-gradient(120deg, transparent 35%, #f4dfad18 49%, transparent 65%); }
+.holdem-motion-overlay .holdem-motion-card .card-back-mark { font-size: 0; }
+.holdem-motion-overlay .holdem-motion-card > .card-back-pattern { position: absolute; }
+.holdem-motion-overlay .holdem-motion-card--board { border-color: #ead29c; box-shadow: 0 5px 12px #00101a88, 0 0 0 1px #e2c68e25, inset 0 0 0 2px #153044; }
+.holdem-motion-overlay .holdem-motion-card--board::before { border-radius: 0; border-color: #e2c68e8c; }

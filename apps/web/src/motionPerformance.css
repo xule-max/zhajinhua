@@ -1,0 +1,30 @@
+/* Compositor-only movement. Keep paint containment/filters off 3D flip hosts. */
+:root .playing-card, :root .holdem-root .playing-card { filter: none; }
+:root .playing-card-inner { transition: transform .62s cubic-bezier(.22,1,.36,1); }
+:root .card-face { box-shadow: 0 3px 6px #0003; }
+:root .ambient-glow { filter: none; background: radial-gradient(ellipse, #3b8f9a 0, transparent 70%); }
+:root .ambient-glow--two { background: radial-gradient(ellipse, #b08d5d 0, transparent 70%); }
+:root .compare-overlay { backdrop-filter: none; -webkit-backdrop-filter: none; background: #030913d9; }
+:root .comparison-panel.comparison-panel--showtime .comparison-hand { transition: none; }
+:root .comparison-panel.comparison-panel--showtime .compare-progress > span { width: 100%; transform-origin: left center; transition: transform .42s cubic-bezier(.2,.7,.2,1); }
+:root .comparison-panel.comparison-panel--showtime .showtime-stage-lines { stroke-dasharray: none; animation: performance-stage-lines 1.1s ease-out both; }
+:root .comparison-panel.comparison-panel--showtime .comparison-victory-frame { animation: performance-victory-frame .7s cubic-bezier(.16,1,.3,1) both; }
+:root .comparison-panel.comparison-panel--showtime .comparison-victory-frame path { opacity: .8; }
+.club-flight-ribbon { opacity: 0; animation: performance-flight-ribbon .65s ease-out both; }
+.club-flight-ribbon-shadow { filter: none; stroke-width: 4; stroke-opacity: .25; }
+.club-chip { filter: none; }
+:root .holdem-motion-overlay :is(.holdem-motion-chip--allin,.holdem-motion-card--fold) { filter: none; }
+:root :is(.card-flight-layer,.bet-coin-layer,.payout-motion-layer,.holdem-motion-overlay) { contain: layout style paint; }
+:root .card-pips { width: 100%; height: 100%; }
+:root :is(.table-sheet,.compare-confirm,.holdem-confirm)::backdrop { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root :is(.table-sheet,.compare-confirm,.holdem-confirm) { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+}
+@keyframes performance-flight-ribbon { 0%,100% { opacity: 0; } 25% { opacity: .85; } 65% { opacity: .45; } }
+@keyframes performance-stage-lines { from { opacity: 0; transform: scale(1.06); } to { opacity: .24; transform: scale(1); } }
+@keyframes performance-victory-frame { from { opacity: 0; transform: scale(.96); } to { opacity: .85; transform: scale(1); } }
+
+/* The obscured table stays still while the separately subscribed modal runs. */
+.game-shell--compare-open > :not(.compare-overlay):not(.duel-layer) *,
+.game-shell--compare-open > :not(.compare-overlay):not(.duel-layer) *::before,
+.game-shell--compare-open > :not(.compare-overlay):not(.duel-layer) *::after { animation-play-state: paused !important; }

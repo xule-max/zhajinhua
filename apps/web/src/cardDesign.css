@@ -1,0 +1,112 @@
+/* Card artwork scales with the face itself, including compact comparisons and results. */
+:root {
+  --card-paper: #fffdf6;
+  --card-ink: #192c2d;
+  --card-red: #b7283b;
+  --card-back-fill: repeating-linear-gradient(45deg, transparent 0 4px, #d4bd840e 4px 5px, transparent 5px 9px), repeating-linear-gradient(-45deg, transparent 0 4px, #d4bd840e 4px 5px, transparent 5px 9px), linear-gradient(145deg, #255247, #103a32 64%, #0d2b26);
+}
+
+:root :is(.card-face--front, .mini-card-front, .settlement-card) {
+  color: var(--card-ink);
+  background: radial-gradient(ellipse at 25% 15%, #ffffff, transparent 75%), linear-gradient(150deg, var(--card-paper), #f5f0e2);
+  border: 1px solid #cfc8b7;
+  box-shadow: inset 0 0 0 1px #ffffffc7, inset 0 -2px 3px #b5a37c13;
+  text-shadow: none;
+  container-type: inline-size;
+}
+:root :is(.card-face--red, .mini-card-front--red, .settlement-card--red) { color: var(--card-red); }
+:root :is(.card-face--front, .mini-card-front)::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 1px solid #ab947c17;
+  pointer-events: none;
+}
+.card-suit-glyph { display: block; width: 100%; height: 100%; overflow: visible; }
+
+:root :is(.card-face--front, .mini-card-front) .card-corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  width: 24cqw;
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1;
+}
+:root :is(.card-face--front, .mini-card-front) .card-corner--top { top: 6cqw; left: 6cqw; right: auto; bottom: auto; transform: none; }
+:root :is(.card-face--front, .mini-card-front) .card-corner--bottom { bottom: 6cqw; right: 6cqw; top: auto; left: auto; transform: rotate(180deg); }
+:root .card-corner .card-rank {
+  display: block;
+  margin: 0;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: clamp(8px, 25cqw, 23px);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.07em;
+  line-height: 1;
+}
+:root .card-corner .card-suit { display: block; width: 14cqw; height: 14cqw; margin: 0; }
+:root .card-artwork { position: absolute; inset: 31% 21%; display: block; }
+.card-pips { position: absolute; inset: 0; }
+.card-pip { position: absolute; display: block; width: 14cqw; height: 14cqw; transform: translate(-50%, -50%); }
+.card-pip--inverted { transform: translate(-50%, -50%) rotate(180deg); }
+.card-pips--dense .card-pip { width: 12cqw; height: 12cqw; }
+.card-emblem { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; }
+.card-emblem > svg { width: 34cqw; height: 34cqw; }
+.card-artwork--ace .card-emblem { display: flex; }
+.card-artwork--ace .card-emblem > svg { width: 42cqw; height: 42cqw; }
+:root .card-artwork--court { inset: 29% 29%; }
+.card-court {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1px;
+  border: 1px solid #a58a5459;
+  background: linear-gradient(135deg, #e8d9b71a, transparent 45%, #e8d9b726);
+  box-shadow: inset 0 0 0 2px #fffdf6;
+}
+.card-court-crown { width: 24cqw; height: 10cqw; flex-shrink: 0; color: #ad8845; }
+.card-court > b { font: italic 700 28cqw/1 Georgia, 'Times New Roman', serif; }
+.card-court > .card-suit-glyph { width: 11cqw; height: 11cqw; flex-shrink: 0; }
+
+:root :is(.card-face--back, .mini-card-back, .flying-card, .holdem-motion-card,
+  .seat-hand span, .table-card-pile, .holdem-deck, .holdem-discard, .game-mode-cards i) {
+  border-color: #beaa79;
+  background: var(--card-back-fill);
+  color: #e4d5a5;
+}
+:root :is(.card-face--back, .mini-card-back) { container-type: inline-size; box-shadow: inset 0 0 0 2px #0e2d28, inset 0 0 0 3px #c5b17a73; }
+:root .card-back-pattern { inset: 9%; border: 1px solid #d4c18a8a; background: none; }
+:root .card-back-pattern::after { content: none; }
+:root .card-back-mark {
+  display: grid; place-items: center; width: 47%; height: auto; aspect-ratio: 1;
+  border: 1px solid #ddcb8fab; background: #143e34;
+  opacity: 1; transform: rotate(45deg); box-shadow: 0 0 0 3px #123d3366;
+}
+:root .card-back-mark > svg { width: 53%; height: 53%; transform: rotate(-45deg); }
+:root :is(.table-motion-card, .holdem-motion-card)::before { inset: 3px; border-color: #dec9948a; }
+
+:root .settlement-card { gap: 2px; justify-content: center; }
+:root .settlement-card b { font: 700 14px/1 'Times New Roman', Times, serif; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.06em; }
+:root .settlement-card .settlement-suit { display: block; width: 12px; height: 12px; }
+
+@container (max-width: 49px) {
+  .card-pips { display: none; }
+  .card-emblem { display: flex; }
+  .card-court { border-color: transparent; background: none; box-shadow: none; }
+  .card-court-crown { display: none; }
+  .card-court > b { font-size: 34cqw; }
+  .card-court > .card-suit-glyph { width: 14cqw; height: 14cqw; }
+}
+
+@container (max-width: 31px) {
+  :root :is(.card-face--front, .mini-card-front) .card-corner--bottom,
+  :root .card-artwork { display: none; }
+  :root :is(.card-face--front, .mini-card-front) .card-corner--top { width: 100%; left: 0; top: 50%; gap: 2px; transform: translateY(-50%); }
+  :root .card-corner .card-rank { font-size: clamp(8px, 46cqw, 14px); }
+  :root .card-corner .card-suit { width: 32cqw; height: 32cqw; }
+  :root .card-back-pattern { inset: 2px; }
+  :root .card-back-pattern::after, :root .card-back-mark::before { display: none; }
+  :root .card-back-mark { border: 0; box-shadow: none; width: 65%; background: transparent; }
+  :root .card-back-mark > svg { width: 65%; height: 65%; }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "zhajinhua",
+  "private": true,
+  "version": "0.1.0",
+  "description": "炸金花多人在线牌桌游戏",
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=22.0.0" },
+  "scripts": {
+    "dev": "pnpm --parallel --filter ./apps/web --filter ./apps/server dev",
+    "build": "pnpm --filter ./packages/* --if-present build && pnpm --filter ./apps/server build && pnpm --filter ./apps/web build",
+    "typecheck": "pnpm --filter @zhajinhua/shared build && pnpm --filter @zhajinhua/server typecheck && pnpm --filter zhajinhua-web build",
+    "test": "pnpm --parallel --filter ./packages/* --filter ./apps/web --filter ./apps/server --if-present test",
+    "lint": "pnpm --parallel --filter ./packages/* --filter ./apps/web --filter ./apps/server --if-present lint",
+    "db:generate": "pnpm --filter ./apps/server exec prisma generate",
+    "db:migrate": "pnpm --filter ./apps/server exec prisma migrate deploy",
+    "format": "prettier --write ."
+  },
+  "devDependencies": { "prettier": "^3.5.3" }
+}

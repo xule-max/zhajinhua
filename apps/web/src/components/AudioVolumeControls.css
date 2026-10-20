@@ -1,0 +1,4 @@
+.audio-volume-controls { display: grid; gap: 8px; margin: 12px 0; }
+.audio-volume-controls label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; color: #e9dfbd; font-size: 14px; }
+.audio-volume-controls output { color: #cbb679; font-variant-numeric: tabular-nums; }
+.audio-volume-controls input { grid-column: 1 / -1; width: 100%; min-width: 0; height: 44px; margin: 0; accent-color: #d5b46b; touch-action: pan-y; }

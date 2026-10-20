@@ -1,0 +1,44 @@
+.club-room-shell.game-shell.lobby-shell { padding: 28px 20px; min-height: 100svh; }
+.club-room-shell .club-room-card.lobby-card--room { width: min(100%, 620px); padding: 26px 30px 24px; }
+.club-room-card .club-room-heading { margin-bottom: 16px; }
+.club-room-card .club-room-masthead { display: flex; align-items: center; gap: 10px; padding-bottom: 16px; margin-bottom: 19px; border-bottom: 1px solid #c9ad7730; }
+.club-room-card .club-room-masthead .club-mark { width: 26px; height: 30px; flex-shrink: 0; color: #c9ad77; }
+.club-room-card .club-room-masthead > span { color: #bca67e; font-size: 10px; letter-spacing: .15em; }
+.club-room-card .club-room-masthead .club-room-game-label { margin-left: auto; color: #e8e1d2; font-size: 14px; letter-spacing: .06em; }
+.club-room-heading-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 16px; }
+.club-room-heading-identity { min-width: 0; }
+.club-room-card .club-room-heading .eyebrow { color: #8fa5ad; font-size: 10px; line-height: 1.5; letter-spacing: .12em; }
+.club-room-card .club-room-heading h1.room-code-large { margin: 5px 0 0 !important; font-family: var(--club-number, 'Bahnschrift', 'Segoe UI', sans-serif); font-size: 32px !important; font-weight: 400; line-height: 1.25; letter-spacing: .12em !important; color: #dcc799 !important; overflow-wrap: anywhere; }
+.club-room-round-label { margin: 7px 0 0; color: #9cafb5; font-size: 11px; line-height: 1.5; }
+.club-room-heading-tools { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; min-width: 84px; }
+.club-room-card .club-room-heading .connection-badge { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 6px 9px; min-height: 26px; white-space: nowrap; color: #a6c3b8; border: 1px solid #8eb7ac28; background: #83ad9c07; font-size: 10px; line-height: 1.2; }
+.club-room-card .club-room-heading .connection-badge--waiting { color: #cfb98f; border-color: #c9ad7738; background: #c9ad7708; }
+.club-room-heading-tools > :is(button, .table-sheet-trigger) { min-height: 44px; }
+.club-room-card .club-room-heading-tools > .club-room-tool-row { display: flex; align-items: center; gap: 7px; }
+.club-room-card > :is(.lobby-copy, .holdem-feedback) { margin: 0 0 16px; color: #9caeb6; font-size: 12px; line-height: 1.7; }
+.club-room-actions { display: flex; gap: 10px; }
+.club-room-actions > button { flex: 1; min-height: 46px; }
+.club-room-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.club-room-footer-meta { color: #849ba5; font-size: 11px; line-height: 1.5; }
+.club-room-footer-tools { display: flex; align-items: center; gap: 8px; }
+.club-room-card .club-room-footer-tools > button { min-height: 44px; }
+
+@media (max-width: 600px) {
+  .club-room-shell.game-shell.lobby-shell { padding: 12px; }
+  .club-room-shell .club-room-card.lobby-card--room { padding: 20px 18px 18px; border-radius: 18px; }
+  .club-room-card .club-room-masthead { padding-bottom: 13px; margin-bottom: 16px; }
+  .club-room-card .club-room-heading { margin-bottom: 13px; }
+  .club-room-card .club-room-heading h1.room-code-large { font-size: 28px !important; letter-spacing: .08em !important; }
+  .club-room-heading-main { gap: 10px; }
+  .club-room-card .club-room-heading-tools { gap: 8px; }
+  .club-room-card .club-room-heading-tools > .club-room-tool-row { gap: 5px; }
+  .club-room-heading-tools .table-sheet-trigger { padding-inline: 10px; }
+  .club-room-card .club-room-masthead .club-room-game-label { font-size: 13px; }
+  .club-room-round-label { font-size: 10px; }
+}
+@media (max-width: 360px) {
+  .club-room-shell.game-shell.lobby-shell { padding: 8px; }
+  .club-room-shell .club-room-card.lobby-card--room { padding-inline: 14px; }
+  .club-room-card .club-room-heading h1.room-code-large { font-size: 24px !important; }
+  .club-room-card .club-room-heading-tools .table-sheet-trigger { padding-inline: 8px; font-size: 11px; }
+}

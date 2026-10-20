@@ -1,0 +1,70 @@
+.duel-layer--refined { overflow: hidden; }
+.duel-layer--simple .duel-energy--rest { opacity: .3; stroke-width: 1; }
+.comparison-panel--refined .comparison-hand { isolation: isolate; transition: border-color .3s ease, background-color .3s ease, box-shadow .3s ease; }
+.comparison-panel--refined .comparison-hand--winner::after { content: ''; position: absolute; inset: 5px; z-index: -1; border: 1px solid #d9bc7d24; border-radius: 10px; pointer-events: none; }
+.comparison-victory-light { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
+.comparison-panel--simple .comparison-hand, .comparison-panel--simple .comparison-identity { transition: none; }
+
+/* Nocturne Club: fine brass inlay, peacock silk, and an engraved duel seal. */
+.duel-layer--refined .duel-vignette { background: radial-gradient(ellipse at center, #080f1800 17%, #040a13b8 100%); }
+.duel-layer--refined .duel-energy--gold { color: #dcc18b; }
+.duel-layer--refined .duel-energy--blue { color: #85b8c1; }
+.duel-layer--refined .duel-energy--halo { stroke-width: 8; filter: blur(3px); }
+.duel-layer--refined .duel-energy--core { stroke-width: 1.3; filter: drop-shadow(0 0 3px currentColor); }
+.duel-layer--refined .duel-energy--filament { stroke-width: .65; }
+.duel-layer--refined .duel-travel-light { filter: drop-shadow(0 0 5px currentColor); }
+.duel-layer--refined .duel-orbit { stroke-width: .7; filter: none; }
+.duel-layer--refined .duel-orbit--outer { stroke-width: .7; }
+.duel-layer--refined .duel-lock-brackets { fill: none; stroke: currentColor; stroke-width: 1.3; }
+.duel-layer--refined .duel-impact--inner { fill: #e7d6a70a; stroke: #dfc28b; stroke-width: 1; }
+.duel-layer--refined .duel-impact--outer { fill: none; stroke: #86abb5; stroke-width: .6; }
+.duel-layer--refined .duel-medallion { width: 84px; height: 84px; padding: 5px; overflow: hidden; border-radius: 15px; border: 1px solid #eed9ac; background: linear-gradient(135deg, #f3ddaa, #a18555 25%, #e7cc91 48%, #866940 73%, #d7ba82); box-shadow: 0 14px 30px #000a, 0 0 30px #d4b4771f, inset 0 0 0 1px #fff2c267; }
+.duel-layer--refined .duel-medallion-inner { border: 1px solid #e9d4a27a; border-radius: 10px; background: repeating-linear-gradient(135deg, #7faab805 0 1px, transparent 1px 5px), radial-gradient(ellipse at top, #264851, #0a1723 78%); box-shadow: inset 0 0 0 2px #07101c, inset 0 0 14px #0008; }
+.duel-layer--refined .duel-medallion-inner::before { content: none; }
+.duel-layer--refined .duel-seal-engraving { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); color: #d9bf89; opacity: .68; }
+.duel-layer--refined .duel-medallion b { position: relative; margin-top: 3px; color: #f4e7c9; font: italic 700 29px/1 Georgia, serif; letter-spacing: -2px; text-shadow: 0 2px 0 #000a; }
+.duel-layer--refined .duel-medallion span { position: relative; margin-top: 7px; color: #c5b999; font-size: 8px; letter-spacing: 4px; }
+.duel-medallion-sheen { position: absolute; inset: 0; background: linear-gradient(110deg, transparent 24%, #fff2d148 47%, transparent 70%); pointer-events: none; }
+.duel-layer--simple .duel-medallion { box-shadow: 0 5px 18px #0006; }
+.comparison-panel--refined .compare-modal-top { padding-bottom: 14px; border-bottom: 1px solid #c9ad772b; color: #eadfc6; letter-spacing: .08em; }
+.comparison-panel--refined .compare-modal-top > span:first-child::before { content: '◇'; display: inline-block; margin-right: 10px; color: #c9ad77; font-size: 16px; }
+.comparison-panel--refined .compare-round { color: #859baf; letter-spacing: .04em; }
+.comparison-panel--refined .comparison-hand { border-color: #a7bbc325; background: linear-gradient(155deg, #213f4c75, #0a1421b3 70%); box-shadow: inset 0 1px 0 #e5eff009, 0 4px 14px #02050b26; }
+.comparison-panel--refined .comparison-hand--primary { border-color: #c9ad776b; background: radial-gradient(ellipse at 50% 0, #95845b16, transparent 70%), linear-gradient(155deg, #243c4875, #0a1421b3 70%); }
+.comparison-panel--refined .comparison-hand--winner { border-color: #ddc18bd9; background: radial-gradient(ellipse at 50% 24%, #b49b5e18, transparent 76%), linear-gradient(155deg, #263d44, #101e2c 78%); box-shadow: inset 0 1px 0 #ead7aa35, inset 0 0 28px #d5b7750b, 0 6px 20px #0003; }
+.comparison-panel--refined .comparison-hand--winner::after { border-color: #d9bc7d24; }
+.comparison-victory-light { background: radial-gradient(ellipse at 50% 8%, #d8bc7c20, transparent 75%); }
+.comparison-victory-frame { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); pointer-events: none; }
+.comparison-victory-frame path { stroke: #d7bb82; stroke-width: .8; vector-effect: non-scaling-stroke; }
+.comparison-victory-crest { position: absolute; top: -10px; left: 50%; width: 144px; height: 40px; translate: -50% -50%; pointer-events: none; }
+.comparison-victory-crest .club-victory-laurel { opacity: .9; }
+.comparison-panel--refined .comparison-win { padding: 6px 17px; border: 1px solid #f2deb4; border-radius: 3px 3px 8px 8px; color: #fff0c8; background: linear-gradient(115deg, #6b5436, #ac8954 40%, #c2a36b 52%, #735637); box-shadow: 0 4px 12px #0007, inset 0 1px 0 #fff5, inset 0 -2px 0 #5b442b; }
+.comparison-panel--refined .comparison-win strong { font-size: 20px; font-style: normal; letter-spacing: .14em; text-shadow: 0 1px 0 #42321e; }
+.comparison-panel--refined .comparison-win-star { color: #f5ddb1; font-size: 8px; }
+.comparison-panel--refined .comparison-hand--winner .comparison-result b { color: #ecd7a5; border-color: #c9ad7766; background: #b79a5820; }
+.comparison-panel--refined .comparison-hand--loser { border-color: #8c9cad23; background: linear-gradient(145deg, #111e2b, #09131e); box-shadow: inset 0 0 24px #0002; }
+.comparison-panel--refined .comparison-hand--loser .comparison-identity { opacity: .75; }
+.comparison-panel--refined .comparison-hand--loser .comparison-result { color: #8e9eae; }
+.comparison-panel--refined .comparison-hand--loser .comparison-result b { border-color: #a7bbc329; background: #8b9eb10b; color: #93a4b4; }
+.comparison-panel--refined .compare-avatar { border-color: #c9ad7773; border-radius: 13px; background: linear-gradient(145deg, #a38b62, #5a4936); box-shadow: inset 0 1px 0 #fff2, 0 3px 8px #0003; }
+.comparison-panel--refined .compare-avatar--blue { border-color: #85a5b573; background: linear-gradient(145deg, #486d80, #1b3445); }
+.comparison-panel--refined .comparison-identity span { color: #94a8b7; }
+.comparison-panel--refined .comparison-vs { color: #bda77d; font-style: normal; letter-spacing: .08em; opacity: .8; }
+.comparison-panel--refined .compare-progress { height: 2px; background: #8da4b421; }
+.comparison-panel--refined .compare-progress > span { background: linear-gradient(90deg, #5c8794, #dfc38f); box-shadow: 0 0 8px #ceb17b40; }
+.comparison-panel--refined .compare-note { color: #869aab; letter-spacing: .04em; }
+@media (max-width: 600px) {
+  .duel-layer--refined .duel-medallion { width: 72px; height: 72px; padding: 4px; border-radius: 13px; }
+  .duel-layer--refined .duel-medallion-inner { border-radius: 9px; }
+  .duel-layer--refined .duel-medallion b { font-size: 25px; }
+  .duel-layer--refined .duel-medallion span { font-size: 7px; letter-spacing: 3px; margin-top: 6px; }
+  .comparison-panel--refined .compare-modal-top { padding-bottom: 10px; }
+  .comparison-panel--refined .comparison-hand--winner { box-shadow: inset 0 1px 0 #ead7aa35, inset 0 0 22px #d5b7750b; }
+  .comparison-panel--refined .comparison-victory-crest, .comparison-panel--refined .comparison-victory-crest .club-victory-laurel { width: 120px; }
+  .comparison-panel--refined .comparison-win { padding: 4px 9px; gap: 5px; }
+}
+@media (max-width: 950px) and (max-height: 500px) {
+  .comparison-panel--refined .compare-modal-top { padding-bottom: 6px; }
+  .comparison-panel--refined .comparison-victory-crest { height: 30px; }
+  .comparison-panel--refined .comparison-victory-crest .club-victory-laurel { height: 46px; }
+}

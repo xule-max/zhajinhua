@@ -1,0 +1,144 @@
+/* A single room vocabulary for both games. Only the playing surfaces differ in geometry. */
+:root .club-room-card { --room-number: var(--club-number); }
+:root .club-room-card .club-room-heading h1.room-code-large { font-family: 'Cascadia Mono', 'Consolas', 'SFMono-Regular', monospace; white-space: nowrap; overflow-wrap: normal; letter-spacing: .06em !important; }
+.club-room-card .club-room-heading .table-sheet-trigger { min-height: 44px; padding: 8px 10px; font-size: 12px; gap: 6px; }
+.club-room-card > .club-room-status { min-height: 36px; margin: 0 0 14px; color: #9caeb6; font-size: 12px; line-height: 1.7; }
+.club-room-card > .club-room-status--error { color: #dfb4a6; }
+.club-room-card :is(.lobby-players, .holdem-lobby-players) { margin: 18px 0; }
+.club-room-card .club-room-players { display: grid; gap: 8px; margin: 18px 0; }
+.club-room-card .club-room-player {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  min-height: 65px; margin: 0; padding: 11px 13px; border: 1px solid #a6bec322;
+  border-radius: 10px; background: linear-gradient(110deg, #20374366, #10212e77); box-shadow: inset 0 1px #ffffff05;
+}
+.club-room-card .club-room-player-avatar { display: grid; place-items: center; width: 34px; height: 36px; border: 1px solid #c9ad7759; border-radius: 8px; color: #e9ddc4; background: radial-gradient(circle at 20% 10%, #46616c, #1a303e 80%); font-family: var(--club-serif); font-size: 18px; font-weight: 400; }
+.club-room-card .club-room-player-identity { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.club-room-card .club-room-player-name { display: block; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #e5e6df; font-size: 14px; font-weight: 500; line-height: 1.4; }
+.club-room-card .club-room-player-meta { color: #8da4af; font-family: var(--room-number); font-size: 11px; line-height: 1.4; }
+.club-room-card .club-room-player-status { justify-self: end; padding: 3px 6px; border-radius: 4px; color: #91a8b3; background: #8ba6b00a; font-size: 11px; line-height: 1.4; white-space: nowrap; }
+.club-room-card .club-room-player-status.ready-mark { color: #d8c298; background: #c9ad770a; }
+.club-room-card :is(.lobby-room-actions, .holdem-lobby-actions, .club-room-actions) { display: flex; gap: 8px; margin-top: 18px; }
+.club-room-card :is(.lobby-room-actions, .holdem-lobby-actions, .club-room-actions) > button { flex: 1; min-height: 46px; margin: 0; font-size: 14px; }
+.club-room-card .club-room-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; padding-top: 15px; border-top: 1px solid #c9ad7724; }
+.club-room-card .club-room-count { color: #8ca3ad; font-size: 11px; }
+.club-room-card .club-room-footer > .room-invite { margin: 0 0 0 auto; }
+.club-room-card .club-room-footer :is(button, summary) { min-height: 44px; font-size: 12px; }
+.club-room-card .club-room-footer .holdem-button { padding: 8px 12px; }
+.club-room-card :is(.room-history, .holdem-history) { margin: 10px 0 0; font-size: 12px; }
+.club-room-card :is(.room-history, .holdem-history) > summary { display: flex; align-items: center; min-height: 44px; color: #b6aa8e; }
+.club-room-card :is(.room-history, .holdem-history) ol { color: #9eb1b9; background: #091a25; }
+.club-room-card .room-start-controls { margin-top: 14px; }
+.club-room-card .club-result-players { display: grid; gap: 0; margin: 12px 0 18px; }
+.club-room-card .club-result-player {
+  display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(92px, auto); align-items: center; gap: 14px;
+  min-height: 94px; margin: 0; padding: 14px 8px; border: 0; border-bottom: 1px solid #a6bec322;
+  border-radius: 0; background: transparent; box-shadow: none;
+}
+.club-room-card .club-result-player--winner { border-left: 2px solid #c9ad77; padding-left: 10px; background: linear-gradient(90deg, #c9ad7712, transparent 80%); }
+.club-room-card .club-result-identity { display: grid; align-items: start; gap: 5px; min-width: 0; }
+.club-room-card .club-result-name { display: block; width: 100%; min-width: 0; color: #e5e6df; font-size: 14px; line-height: 1.4; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.club-room-card :is(.settlement-winner-badge, .holdem-result-win) { padding: 0; color: #d6be88; background: none; border: 0; border-radius: 0; font-size: 10px; font-weight: 400; line-height: 1.4; }
+.club-room-card .club-result-identity > small { color: #8da4af; font-size: 10px; line-height: 1.4; }
+.club-room-card .club-result-hand { justify-self: center; min-width: 0; }
+.club-room-card .club-result-hand :is(.holdem-cards, .settlement-hand) { display: flex; justify-content: center; gap: 4px; }
+.club-room-card .club-result-score { display: grid; gap: 5px; min-width: 0; text-align: right; font-family: var(--room-number); line-height: 1.4; }
+.club-room-card .club-result-score > b { color: #dbc28b; font-size: 17px; font-weight: 500; }
+.club-room-card .club-result-score > b.round-loss { color: #d29a90; }
+.club-room-card .club-result-score > b.round-profit { color: #ddc58c; }
+.club-room-card .club-result-score > :is(span, small) { color: #8fa6af; font-size: 11px; }
+.club-room-card .club-result-score > small:last-child { color: #cfba8d; }
+.club-room-card .club-result-score .holdem-result-net { color: #adbec4; }
+.club-room-card .holdem-settlement-board { padding: 12px 0 16px; margin-bottom: 8px; border-bottom: 1px solid #c9ad7720; }
+.club-room-card .holdem-result-hidden { max-width: 85px; color: #8fa6af; font-size: 11px; text-align: center; }
+.club-room-card .holdem-feedback { min-height: 0; }
+.club-room-card .holdem-feedback:empty { display: none; }
+.club-menu-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.club-menu-actions > button { min-height: 44px; margin: 0; }
+
+/* One header component gives both tables identical proportions and tool locations. */
+.holdem-root.holdem-root--table { padding: env(safe-area-inset-top) max(32px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(32px, env(safe-area-inset-left)); }
+.holdem-root--table .holdem-table-main { width: min(100%, 1260px); }
+:is(.game-shell--table, .holdem-root) .club-table-header {
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 14px;
+  width: min(100%, 1240px); height: 60px; min-height: 60px; padding: 7px 0; margin: 0 auto;
+  border: 0; color: #dce3e0;
+}
+:is(.game-shell--table, .holdem-root) .club-table-header .club-table-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.club-table-header .club-table-brand > .club-mark { flex: 0 0 auto; width: 30px; height: 36px; }
+.club-table-header .club-table-brand-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.club-table-mobile-round { display: none; }
+:is(.game-shell--table, .holdem-root) .club-table-header .club-table-brand-copy strong { color: #f0e7d7; font-size: 17px; font-weight: 500; line-height: 1.25; letter-spacing: .06em; }
+:is(.game-shell--table, .holdem-root) .club-table-header .club-table-brand-copy small { display: block; min-width: 0; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #8da4af; font-size: 10px; line-height: 1.4; }
+.club-table-header .club-table-connection { display: flex; align-items: center; justify-content: center; gap: 8px; margin-left: auto; color: #9aafb5; font-size: 11px; white-space: nowrap; }
+.club-table-header .club-table-connection small { padding-left: 8px; border-left: 1px solid #9aafb533; color: #9aafb5; font-size: 11px; }
+.club-table-header .club-table-connection--waiting { color: #d3b98d; }
+.club-table-header .club-table-tools { display: flex; align-items: center; justify-content: flex-end; flex-shrink: 0; gap: 8px; }
+:root .club-table-header .table-sheet-trigger { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 12px; color: #c5d2d4; background: #17263385; border-color: #b1c4c426; font-size: 12px; box-shadow: inset 0 1px #ffffff06; }
+
+/* Shared furniture, status badges and player portraits; game-specific anchors remain untouched. */
+:is(.game-shell--table .felt-table, .holdem-root .holdem-felt) {
+  border: 1px solid #9c82554f; border-radius: 38px;
+  background: repeating-linear-gradient(93deg, #ffffff03 0 .5px, transparent .7px 5px), repeating-linear-gradient(3deg, #00000004 0 .5px, transparent .8px 4px), radial-gradient(ellipse at 50% 36%, #28565d 0, #17424b 43%, #10323d 79%, #102b35 100%);
+  box-shadow: 0 16px 45px #0005, inset 0 0 0 6px #15212b, inset 0 0 0 8px #5a594330, inset 0 0 0 11px #090f17, inset 0 0 0 12px #c9ad7740, inset 0 0 60px #020a1166;
+}
+:is(.game-shell--table, .holdem-root) .club-table-seat { border-color: #a6bec329; border-radius: 10px; background: linear-gradient(135deg, #1b303ef5, #101f2bf5); box-shadow: inset 0 1px #ffffff09, 0 4px 12px #0004; }
+:is(.game-shell--table, .holdem-root) :is(.player-seat--current, .holdem-seat--current) { border-color: #d8c08a9c; box-shadow: inset 0 1px #fff1, 0 0 0 2px #c9ad7714, 0 4px 16px #0004; }
+:is(.game-shell--table, .holdem-root) .club-table-avatar { position: relative; width: 32px; height: 35px; border: 1px solid #c9ad7761; border-radius: 8px; color: #e9e1d0; background: radial-gradient(circle at 20% 10%, #58757c, #253f4d 55%, #162832); box-shadow: inset 0 0 0 2px #0b192230, 0 2px 7px #0003; font-family: var(--club-serif); font-weight: 400; font-size: 17px; }
+:is(.game-shell--table, .holdem-root) .club-table-avatar::before { content: ''; position: absolute; inset: 3px; width: auto; height: auto; top: 3px; left: 3px; transform: none; border: 1px solid #c9ad7724; border-radius: 4px; background: none; box-shadow: none; pointer-events: none; }
+:is(.game-shell--table, .holdem-root) .club-table-player-name { color: #dce5e3; font-size: 13px; font-weight: 500; }
+:is(.game-shell--table, .holdem-root) .club-table-player-score { color: #c6b690; font-family: var(--club-number); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.game-shell--table .seat-score--negative { color: #c99a90; }
+:is(.game-shell--table, .holdem-root) .club-table-player-status { display: inline-flex; align-items: center; padding: 1px 4px; border: 1px solid #7a9eb23d; border-radius: 3px; color: #a8c0cb; background: #466b842c; font-size: 10px; line-height: 14px; }
+:is(.game-shell--table, .holdem-root) :is(.seat-state--seen, .holdem-seat--current .club-table-player-status) { color: #d8c296; background: #8b703421; border-color: #b99a6240; }
+:is(.game-shell--table, .holdem-root) :is(.seat-state--folded, .holdem-seat--folded .club-table-player-status) { color: #cc9b91; background: #7d4e4326; border-color: #b5827040; }
+
+@media (max-width: 760px) {
+  :root .club-lobby-card .game-mode-entry { min-height: 68px; }
+  :root .club-lobby-card :is(.lobby-label input, .lobby-join-row input) { min-height: 46px; height: 46px; font-size: 16px; }
+}
+@media (max-width: 900px) {
+  .holdem-root.holdem-root--table { padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right)); }
+}
+@media (max-width: 700px) {
+  :is(.game-shell--table, .holdem-root) .club-table-header { height: 48px; min-height: 48px; padding: 0; gap: 7px; }
+  .club-table-header .club-table-brand { gap: 6px; }
+  .club-table-header .club-table-brand > .club-mark { width: 23px; height: 29px; }
+  :is(.game-shell--table, .holdem-root) .club-table-header .club-table-brand-copy strong { font-size: 14px; }
+  :is(.game-shell--table, .holdem-root) .club-table-header .club-table-brand-copy small { max-width: 180px; font-size: 9px; }
+  .club-table-header .club-table-connection { display: none; }
+  .club-table-mobile-round { display: inline; }
+  .club-table-header .club-table-tools { margin-left: auto; gap: 5px; }
+  :root .club-table-header .table-sheet-trigger { padding: 8px 9px; gap: 5px; }
+  :is(.game-shell--table .felt-table, .holdem-root .holdem-felt) { border-radius: 27px; box-shadow: 0 8px 24px #0004, inset 0 0 0 4px #15212b, inset 0 0 0 6px #090f17, inset 0 0 0 7px #c9ad7738, inset 0 0 45px #020a1159; }
+  :is(.game-shell--table, .holdem-root) .club-table-avatar { width: 24px; height: 28px; font-size: 14px; }
+  :root :is(.game-shell--table, .holdem-root) .club-table-seat .club-table-avatar { width: 24px; height: 28px; font-size: 14px; }
+  :is(.game-shell--table, .holdem-root) .club-table-player-name { font-size: 11px; }
+  :is(.game-shell--table, .holdem-root) .club-table-player-score { font-size: 13px; }
+  :is(.game-shell--table, .holdem-root) .club-table-player-status { padding: 0 3px; font-size: 10px; }
+  .club-room-card .club-room-player { min-height: 58px; gap: 9px; padding: 8px 10px; }
+  .club-room-card .club-result-player { grid-template-columns: minmax(0, 1fr) 96px 88px; min-height: 88px; gap: 8px; padding: 12px 5px; }
+  .club-room-card .club-result-player--winner { padding-left: 8px; }
+  .club-room-card :is(.club-result-name, .club-room-player-name) { font-size: 13px; }
+  .club-room-card .club-result-score > b { font-size: 16px; }
+}
+@media (max-width: 600px) {
+  .holdem-root.holdem-root--table { padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); }
+  :root .club-room-card .club-room-heading h1.room-code-large { font-size: 24px !important; letter-spacing: .04em !important; }
+}
+@media (max-width: 380px) {
+  .club-room-card .club-result-player { grid-template-columns: minmax(0, 1fr) 84px 80px; gap: 6px; }
+  .club-room-card .club-result-score > b { font-size: 14px; }
+  .club-room-card .club-result-score > :is(span, small) { font-size: 10px; }
+  .club-room-card .club-result-hand :is(.holdem-cards, .settlement-hand) { gap: 3px; }
+  :is(.game-shell--table, .holdem-root) .club-table-header .club-table-brand-copy small { max-width: 130px; }
+}
+@media (max-width: 360px) {
+  :root .club-room-card .club-room-heading h1.room-code-large { font-size: 21px !important; letter-spacing: .025em !important; }
+}
+@media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+  .holdem-root.holdem-root--table { padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); }
+  :is(.game-shell--table, .holdem-root) .club-table-header { height: 44px; min-height: 44px; padding: 0; }
+  :is(.game-shell--table, .holdem-root) .club-table-avatar { width: 24px; height: 27px; }
+  .holdem-root .holdem-seat .club-table-avatar { display: none; }
+  :is(.game-shell--table, .holdem-root) .club-table-player-score { font-size: 12px; }
+}

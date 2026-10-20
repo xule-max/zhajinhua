@@ -1,0 +1,9 @@
+.payout-arrival-burst { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; pointer-events: none; color: #ebd4a1; }
+.payout-arrival-burst > i { position: absolute; display: block; pointer-events: none; opacity: 0; }
+.payout-impact-ring { inset: 0; border: 1px solid #ead5a5bd; border-radius: 50%; background: radial-gradient(circle, transparent 55%, #ead5a510 68%, transparent 72%); animation: payout-impact-wave 720ms var(--impact-delay) cubic-bezier(.12,.65,.25,1) both; }
+.payout-impact-ring--echo { inset: 7px; border-color: #91c3c98c; animation-delay: calc(var(--impact-delay) + 110ms); }
+.payout-impact-core { inset: 15px; border: 1px solid #f4e0b68c; border-radius: 5px; background: radial-gradient(circle at 40% 30%, #f7e6b947, #c9ad7712 60%); animation: payout-impact-core 400ms var(--impact-delay) ease-out both; }
+.payout-impact-spark { left: 50%; top: 50%; width: 2px; height: 7px; margin: -3px 0 0 -1px; background: linear-gradient(#fff1c9, #d2b37800); animation: payout-impact-spark 560ms var(--impact-delay) cubic-bezier(.15,.65,.25,1) both; }
+@keyframes payout-impact-wave { 0% { opacity: 0; transform: scale(.55); } 18% { opacity: .9; } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes payout-impact-core { 0% { opacity: 0; transform: rotate(45deg) scale(.4); } 26% { opacity: .8; } 100% { opacity: 0; transform: rotate(45deg) scale(1.2); } }
+@keyframes payout-impact-spark { 0% { opacity: 0; transform: rotate(var(--impact-angle)) scale(.3); } 18% { opacity: .9; } 100% { opacity: 0; transform: translate3d(var(--impact-x),var(--impact-y),0) rotate(var(--impact-angle)) scale(.25); } }

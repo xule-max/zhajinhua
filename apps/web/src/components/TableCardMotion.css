@@ -1,0 +1,8 @@
+.table-motion-card { position: absolute; transform-origin: center center; backface-visibility: hidden; will-change: transform, opacity; }
+.table-motion-card::before { content: ''; position: absolute; inset: 4px; border: 1px solid #c7af7766; border-radius: 3px; box-shadow: inset 0 0 0 1px #0b2d2580; }
+.table-motion-card-mark { position: relative; text-shadow: 0 1px 1px #041710; }
+.table-motion-card--discard { filter: brightness(.96); }
+.card-flight-layer .table-motion-card { border-radius: 0; box-shadow: 0 5px 14px #02060db3; }
+.card-flight-layer .table-motion-card::after { content: ''; position: absolute; inset: 0; border-radius: 0; background: linear-gradient(115deg, transparent 28%, #f4dfad18 47%, transparent 62%); pointer-events: none; }
+.card-flight-layer .table-motion-card > .card-back-pattern { position: absolute; }
+.card-flight-layer .table-motion-card > .card-back-mark { font-size: 0; }

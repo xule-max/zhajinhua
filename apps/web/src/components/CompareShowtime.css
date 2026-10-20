@@ -1,0 +1,180 @@
+/* Showtime is a decorative layer. Card hosts never flatten or animate the 3D flip. */
+:root .compare-overlay .comparison-panel.comparison-panel--showtime {
+  position: relative; isolation: isolate; width: min(100%, 830px); padding: 20px 24px 18px;
+  border: 1px solid #dbbc8169; border-radius: 22px;
+  background: radial-gradient(ellipse at 10% 40%, #8051202b, transparent 50%), radial-gradient(ellipse at 90% 40%, #23638532, transparent 50%), linear-gradient(160deg, #142331, #070e1a 78%);
+  box-shadow: inset 0 1px #fff0d02b, inset 0 0 0 5px #08111e99, 0 36px 120px #000c, 0 0 50px #d2ad6133;
+  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  animation: showtime-panel-entry .32s cubic-bezier(.16,1,.3,1) backwards;
+}
+.comparison-panel.comparison-panel--showtime > :not(.showtime-stage) { position: relative; z-index: 1; }
+.comparison-panel.comparison-panel--showtime .showtime-stage { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; contain: layout style paint; }
+.showtime-stage-halo { position: absolute; width: 74%; aspect-ratio: 1; top: 46%; left: 50%; translate: -50% -50%; background: radial-gradient(circle, #b6ccce00 26%, #79c4dc16 40%, #c99b4b0f 48%, transparent 67%); animation: showtime-stage-arrive 1.25s ease-out both; }
+.showtime-stage-ring { position: absolute; top: 45%; left: 50%; width: 64%; aspect-ratio: 1; border: 1px solid #d6bb7952; border-radius: 50%; translate: -50% -50%; box-shadow: 0 0 22px #d3ac5522, inset 0 0 22px #5ea6c422; animation: showtime-ring-arrive 1.2s cubic-bezier(.16,1,.3,1) both; }
+.showtime-stage-ring--outer::before, .showtime-stage-ring--outer::after { content: ''; position: absolute; inset: -6px; border: 1px solid #87b3cb30; border-radius: 50%; }
+.showtime-stage-ring--outer::after { inset: 16px; border-style: dashed; opacity: .7; }
+.showtime-stage-ring--inner { width: 50%; opacity: .5; border-color: #84b8ce50; animation-delay: .12s; }
+.showtime-stage-wake { position: absolute; width: 70%; height: 24%; top: 29%; opacity: 0; pointer-events: none; animation: showtime-curtain 1.25s ease-out both; }
+.showtime-stage-wake--gold { left: -20%; rotate: -24deg; background: linear-gradient(90deg, transparent, #ffc66e28 65%, #ffecd254 94%, transparent); }
+.showtime-stage-wake--ice { right: -20%; rotate: 24deg; background: linear-gradient(270deg, transparent, #50c8ff28 65%, #c4eeff54 94%, transparent); }
+.showtime-stage-lines { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #cbb17a; stroke-width: .6; opacity: .24; stroke-dasharray: 600; animation: showtime-line-draw 1.4s ease-out both; }
+.comparison-panel.comparison-panel--showtime .compare-modal-top { min-height: 28px; padding-bottom: 11px; border-color: #c9ad773b; font-size: 16px; letter-spacing: .14em; color: #fff0cf; }
+.comparison-panel.comparison-panel--showtime .compare-modal-top > span:first-child::before { color: #f6ce83; text-shadow: 0 0 15px #ecbc71; }
+.comparison-panel.comparison-panel--showtime .compare-round { color: #a8bdca; font-size: 12px; letter-spacing: .03em; }
+.comparison-panel.comparison-panel--showtime .comparison-hands { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: stretch; gap: 26px; padding: 16px 0 2px; margin: 0; overflow: visible; }
+.comparison-panel.comparison-panel--showtime.comparison-panel--spectator .comparison-hands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.comparison-panel.comparison-panel--showtime .comparison-hand {
+  --side-bright: #ffd593; --side-soft: #d39a5052; --side-edge: #b8864e87;
+  min-width: 0; padding: 48px 10px 12px; overflow: visible; border: 1px solid var(--side-edge); border-radius: 14px;
+  background: radial-gradient(ellipse at 50% -20%, #bd86412a, transparent 75%), linear-gradient(145deg, #292a2d91, #0c1421c9);
+  box-shadow: inset 0 1px #ffe4b523, inset 0 0 30px #d9a14705, 0 8px 20px #0003;
+}
+.comparison-panel.comparison-panel--showtime .comparison-hand--ice { --side-bright: #b7e9ff; --side-soft: #60b9e44d; --side-edge: #5e9dc27d; background: radial-gradient(ellipse at 50% -20%, #3986af30, transparent 75%), linear-gradient(145deg, #182c3eae, #0b1523d9); }
+.comparison-panel.comparison-panel--showtime .comparison-hand::before { content: ''; position: absolute; inset: 5px; border: 1px solid var(--side-soft); border-radius: 10px; opacity: .42; pointer-events: none; }
+.comparison-panel.comparison-panel--showtime .comparison-hand::after { content: ''; position: absolute; left: 15%; right: 15%; top: -1px; height: 2px; z-index: 1; background: linear-gradient(90deg, transparent, var(--side-bright), transparent); box-shadow: 0 0 12px var(--side-soft); pointer-events: none; }
+.comparison-panel.comparison-panel--showtime .showtime-side-energy { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; opacity: .8; }
+.showtime-side-energy i { position: absolute; width: 1px; height: 45%; bottom: -50%; background: linear-gradient(transparent, var(--side-bright), transparent); opacity: 0; animation: showtime-rail-rise 2.2s ease-out 2; }
+.showtime-side-energy i:nth-child(1) { left: 0; animation-delay: .15s; }
+.showtime-side-energy i:nth-child(2) { right: 0; animation-delay: .65s; }
+.showtime-side-energy i:nth-child(3) { right: 3px; animation-delay: 1.2s; height: 30%; }
+.comparison-panel.comparison-panel--showtime.comparison-panel--resolved .showtime-side-energy { display: none; }
+.comparison-panel.comparison-panel--showtime .comparison-identity { position: relative; min-height: 44px; gap: 9px; justify-content: center; }
+.comparison-panel.comparison-panel--showtime .comparison-identity > div:last-child { min-width: 0; }
+.comparison-panel.comparison-panel--showtime .comparison-identity strong { display: block; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
+.comparison-panel.comparison-panel--showtime .comparison-identity span { color: #adb6c1; font-size: 11px; }
+.comparison-panel.comparison-panel--showtime .compare-avatar { width: 40px; height: 40px; flex-shrink: 0; border-radius: 11px; color: #fff0d2; border-color: #d8ae72a6; background: linear-gradient(145deg, #9a723e, #4c3525); box-shadow: inset 0 1px #fff5, 0 4px 12px #0004; }
+.comparison-panel.comparison-panel--showtime .compare-avatar--blue { color: #e7f7ff; border-color: #8ec6e4a6; background: linear-gradient(145deg, #427a9b, #1b3048); }
+.comparison-panel.comparison-panel--showtime .comparison-card-row { position: relative; display: flex; justify-content: center; gap: 0; min-height: 155px; padding: 14px 0 8px; }
+.comparison-panel.comparison-panel--showtime .showtime-card-host { --showtime-card-width: clamp(44px, 7.5vw, 72px); position: relative; width: var(--showtime-card-width); height: calc(var(--showtime-card-width) * 1.46); flex: 0 0 var(--showtime-card-width); margin-left: -8px; }
+.comparison-panel.comparison-panel--showtime .showtime-card-host:first-child { margin-left: 0; }
+.comparison-panel.comparison-panel--showtime .comparison-hand--primary .showtime-card-host { --showtime-card-width: clamp(52px, 9vw, 88px); }
+.comparison-panel.comparison-panel--showtime .comparison-card-row .showtime-card-host > .playing-card { width: 100%; height: 100%; margin: 0; border-radius: 0; }
+.comparison-panel.comparison-panel--showtime .showtime-card-energy { position: absolute; inset: 0; pointer-events: none; z-index: 0; color: var(--side-bright); }
+.showtime-card-shock { position: absolute; inset: -8px; border: 1px solid currentColor; opacity: 0; animation: showtime-card-impact .85s .2s ease-out both; }
+.showtime-card-footlight { position: absolute; bottom: -8px; left: -25%; width: 150%; height: 18px; border-radius: 50%; background: radial-gradient(ellipse, var(--side-bright), var(--side-soft) 25%, transparent 70%); opacity: 0; animation: showtime-card-ground .9s .2s ease-out both; }
+.showtime-card-streak { position: absolute; width: 1px; height: 50%; top: 35%; background: linear-gradient(transparent, currentColor, transparent); opacity: 0; animation: showtime-card-spark .7s .22s ease-out both; }
+.showtime-card-streak--left { left: -5px; }
+.showtime-card-streak--right { right: -5px; animation-delay: .3s; }
+.showtime-card-star { position: absolute; left: -9px; top: -10px; width: 18px; height: 18px; background: linear-gradient(90deg, transparent 42%, currentColor 50%, transparent 58%), linear-gradient(0deg, transparent 42%, currentColor 50%, transparent 58%); opacity: 0; animation: showtime-card-star .8s .24s ease-out both; }
+.comparison-panel.comparison-panel--showtime .comparison-result { position: relative; display: flex; min-height: 26px; align-items: center; justify-content: center; gap: 7px; font-size: 13px; color: #c5d0da; }
+.comparison-panel.comparison-panel--showtime .comparison-result > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.comparison-panel.comparison-panel--showtime .comparison-result b { font-weight: 500; font-size: 11px; padding: 3px 6px; flex-shrink: 0; }
+.comparison-panel.comparison-panel--showtime .comparison-vs { position: absolute; display: grid; place-items: center; left: 55.55%; top: 49%; translate: -50% -50%; width: 42px; height: 58px; opacity: 1; color: #f5d39e; z-index: 3; pointer-events: none; }
+.comparison-panel.comparison-panel--showtime.comparison-panel--spectator .comparison-vs { left: 50%; }
+.comparison-panel.comparison-panel--showtime .comparison-vs::before { content: ''; position: absolute; inset: 8px 3px; rotate: 45deg; background: linear-gradient(135deg, #5e432b, #101d2e 50%, #234c66); border: 1px solid #c7ad7970; box-shadow: 0 0 16px #e4b56024; }
+.comparison-panel.comparison-panel--showtime .comparison-vs strong { position: relative; font: italic 800 16px/1 Georgia, serif; letter-spacing: -.04em; text-shadow: 0 2px 5px #000; }
+.comparison-panel.comparison-panel--showtime .comparison-vs > i { position: absolute; width: 1px; height: 25px; left: 50%; background: linear-gradient(transparent, #a4d6e68c, transparent); }
+.comparison-panel.comparison-panel--showtime .comparison-vs > i:first-child { bottom: calc(100% + 3px); }
+.comparison-panel.comparison-panel--showtime .comparison-vs > i:last-child { top: calc(100% + 3px); }
+.comparison-panel.comparison-panel--showtime .comparison-hand--winner { border-color: #ffe0a1dc; background: radial-gradient(ellipse at 50% 0, #d9ac4a35, transparent 75%), linear-gradient(145deg, #30332c, #101e2c 85%); box-shadow: inset 0 1px #fff1b866, inset 0 0 45px #fbc66f13, 0 0 24px #e4b86125, 0 8px 20px #0005; }
+.comparison-panel.comparison-panel--showtime .comparison-hand--winner::before { border-color: #e7bf6f73; }
+.comparison-panel.comparison-panel--showtime .comparison-hand--winner::after { background: linear-gradient(90deg, transparent, #ffedba, transparent); box-shadow: 0 0 16px #fbcf80; }
+.comparison-panel.comparison-panel--showtime .comparison-victory-light { inset: 0; border-radius: inherit; background: radial-gradient(ellipse at 50% -5%, #ffdc8c38, transparent 70%); animation: showtime-victory-light .35s ease-out backwards; }
+.comparison-panel.comparison-panel--showtime .comparison-victory-frame { inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); opacity: .85; }
+.comparison-panel.comparison-panel--showtime .comparison-victory-frame path { stroke: #ffe3a5; stroke-width: 1.1; }
+.comparison-panel.comparison-panel--showtime .comparison-victory-crest { top: 22px; width: 168px; height: 54px; z-index: 3; }
+.comparison-panel.comparison-panel--showtime .comparison-victory-crest .club-victory-laurel { width: 164px; height: 58px; color: #ffe3a1; opacity: .95; }
+.comparison-panel.comparison-panel--showtime .comparison-win { top: 8px; left: 50%; min-height: 28px; padding: 4px 14px; gap: 6px; border-color: #ffeab8; border-radius: 3px 3px 9px 9px; color: #fff5d4; background: linear-gradient(112deg, #79502a, #c39348 44%, #e4bd70 52%, #80562c); box-shadow: inset 0 1px #fff9, 0 3px 10px #0008, 0 0 20px #e7b85c4d; z-index: 4; animation: showtime-win-arrive .46s cubic-bezier(.16,1,.3,1) backwards; }
+.comparison-panel.comparison-panel--showtime .comparison-win strong { font: italic 800 26px/1 Georgia, serif; letter-spacing: .08em; text-shadow: 0 2px #70421f; }
+.comparison-panel.comparison-panel--showtime .comparison-win-star { font-size: 8px; }
+.comparison-panel.comparison-panel--showtime .comparison-win i { width: 35%; opacity: 0; animation: showtime-win-sheen .75s .2s ease-out; }
+.comparison-panel.comparison-panel--showtime .showtime-victory-burst { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; z-index: -1; }
+.showtime-victory-column { position: absolute; bottom: -15%; width: 38%; height: 150%; background: linear-gradient(90deg, transparent, #fff1b935, #ffd77b12, transparent); opacity: 0; transform-origin: bottom center; animation: showtime-victory-beam 1.6s ease-out both; }
+.showtime-victory-column--left { left: 14%; rotate: -17deg; }
+.showtime-victory-column--right { right: 14%; rotate: 17deg; animation-delay: .08s; }
+.showtime-victory-wave { position: absolute; width: 100px; height: 100px; left: 50%; top: 24px; border: 1px solid #ffe6a5b3; border-radius: 50%; translate: -50% -50%; opacity: 0; animation: showtime-win-wave 1.25s ease-out both; }
+.showtime-victory-spark { position: absolute; width: 2px; height: 8px; top: 30px; left: 50%; border-radius: 1px; color: #ffe5a2; background: currentColor; box-shadow: 0 0 7px #ffda89; opacity: 0; animation: showtime-win-sparks 1.3s var(--spark-delay) cubic-bezier(.1,.6,.25,1) both; }
+.comparison-panel.comparison-panel--showtime .comparison-hand--winner .comparison-result b { color: #fff0b9; background: #be8f3b2b; border-color: #edc67f82; }
+.comparison-panel.comparison-panel--showtime .comparison-hand--loser { background: linear-gradient(145deg, #101a2b, #080f1c); border-color: #60708357; box-shadow: inset 0 0 35px #0003; }
+.comparison-panel.comparison-panel--showtime .comparison-hand--loser .showtime-side-energy { opacity: .1; }
+.comparison-panel.comparison-panel--showtime .comparison-hand--loser .comparison-identity { opacity: .65; }
+.comparison-panel.comparison-panel--showtime .comparison-hand--loser::before, .comparison-panel.comparison-panel--showtime .comparison-hand--loser::after { opacity: .18; }
+.comparison-panel.comparison-panel--showtime .comparison-hand--loser .comparison-card-row { opacity: 1; transition: none; }
+.comparison-panel.comparison-panel--showtime .comparison-hand--loser .comparison-result { color: #9aabbe; }
+.comparison-panel.comparison-panel--showtime .compare-progress { position: relative; height: 5px; min-height: 5px; margin: 12px 0 7px; overflow: hidden; border: 1px solid #b49b6530; border-radius: 4px; background: #020711b3; }
+.comparison-panel.comparison-panel--showtime .compare-progress > span { position: relative; background: linear-gradient(90deg, #467a9d, #99dcf2 34%, #ffe4a8 76%, #f0af4f); box-shadow: 0 0 14px #ffd58e80; transition: width .42s cubic-bezier(.2,.7,.2,1); }
+.comparison-panel.comparison-panel--showtime .compare-progress > span::after { content: ''; position: absolute; width: 36px; height: 100%; right: 0; background: linear-gradient(90deg, transparent, #fff6d8); }
+.comparison-panel.comparison-panel--showtime .compare-progress i { position: absolute; inset: 0; background: #fff6d9; animation: showtime-meter-kick .65s ease-out both; }
+.comparison-panel.comparison-panel--showtime .compare-note { margin: 0; min-height: 16px; line-height: 16px; font-size: 11px; color: #9fabbc; }
+:root .compare-overlay .comparison-panel.comparison-panel--showtime .compare-close-button { min-height: 44px; margin: 10px auto 0; width: min(100%, 260px); padding: 0 20px; font-size: 13px; border-color: #edc98c9c; border-radius: 10px; box-shadow: inset 0 1px #fff6d64d, 0 6px 20px #0005; }
+.comparison-panel.comparison-panel--showtime.comparison-panel--resolved .compare-note { color: #ddc58e; }
+:root .compare-overlay .comparison-panel.comparison-panel--showtime.comparison-panel--simple { animation: none; }
+.comparison-panel.comparison-panel--showtime.comparison-panel--simple .showtime-side-energy { display: none; }
+.comparison-panel.comparison-panel--showtime.comparison-panel--simple *, .comparison-panel.comparison-panel--showtime.comparison-panel--simple *::before, .comparison-panel.comparison-panel--showtime.comparison-panel--simple *::after { animation: none !important; transition-duration: .001ms !important; }
+
+@keyframes showtime-panel-entry { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes showtime-victory-light { from { opacity: 0; } to { opacity: 1; } }
+@keyframes showtime-win-arrive { 0% { opacity: 0; transform: translateY(6px) scale(.8); } 65% { opacity: 1; transform: translateY(-1px) scale(1.035); } 100% { opacity: 1; transform: none; } }
+@keyframes showtime-win-sheen { 0% { opacity: 0; transform: translateX(-160%) skewX(-25deg); } 18%,75% { opacity: 1; } 100% { opacity: 0; transform: translateX(360%) skewX(-25deg); } }
+@keyframes showtime-stage-arrive { from { opacity: 0; scale: 1.35; } to { opacity: 1; scale: 1; } }
+@keyframes showtime-ring-arrive { 0% { opacity: 0; scale: 1.3; rotate: -20deg; } 38% { opacity: .9; } 100% { opacity: .44; scale: 1; rotate: 0deg; } }
+@keyframes showtime-curtain { 0% { opacity: 0; scale: 1 .2; } 26% { opacity: 1; } 100% { opacity: 0; scale: 1.4 1.5; } }
+@keyframes showtime-line-draw { from { stroke-dashoffset: 600; opacity: 0; } to { stroke-dashoffset: 0; opacity: .24; } }
+@keyframes showtime-rail-rise { 0%, 24% { opacity: 0; translate: 0 0; } 32% { opacity: .7; } 74%, 100% { opacity: 0; translate: 0 -340%; } }
+@keyframes showtime-card-impact { 0% { opacity: 0; scale: .92; } 28% { opacity: .85; } 100% { opacity: 0; scale: 1.22; } }
+@keyframes showtime-card-ground { 0% { opacity: 0; scale: .25; } 30% { opacity: .82; } 100% { opacity: 0; scale: 1.25; } }
+@keyframes showtime-card-spark { 0% { opacity: 0; translate: 0 12px; } 25% { opacity: 1; } 100% { opacity: 0; translate: 0 -45px; } }
+@keyframes showtime-card-star { 0% { opacity: 0; scale: .2; rotate: -35deg; } 28% { opacity: .95; } 100% { opacity: 0; scale: 1.4; rotate: 30deg; } }
+@keyframes showtime-victory-beam { 0% { opacity: 0; scale: .35 1; } 24% { opacity: .95; } 100% { opacity: .12; scale: 1.25 1; } }
+@keyframes showtime-win-wave { from { opacity: .8; scale: .15; } to { opacity: 0; scale: 4.6; } }
+@keyframes showtime-win-sparks { 0% { opacity: 0; transform: rotate(var(--spark-angle)) translateY(0) scaleY(.3); } 12% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--spark-angle)) translateY(calc(-1 * var(--spark-distance))) scaleY(.4); } }
+@keyframes showtime-meter-kick { from { opacity: .8; } to { opacity: 0; } }
+
+@media (max-width: 600px) {
+  :root .compare-overlay .comparison-panel.comparison-panel--showtime { padding: 12px 10px; border-radius: 17px; }
+  .comparison-panel.comparison-panel--showtime .compare-modal-top { min-height: 24px; padding-bottom: 8px; font-size: 14px; letter-spacing: .06em; }
+  .comparison-panel.comparison-panel--showtime .compare-round { font-size: 10px; }
+  .comparison-panel.comparison-panel--showtime .comparison-hands { grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); gap: 15px; padding-top: 12px; margin: 0; }
+  .comparison-panel.comparison-panel--showtime .comparison-hand { padding: 46px 3px 8px; border-radius: 11px; }
+  .comparison-panel.comparison-panel--showtime .comparison-hand::before { inset: 4px; border-radius: 7px; }
+  .comparison-panel.comparison-panel--showtime .comparison-identity { min-height: 61px; gap: 4px; flex-direction: column; text-align: center; }
+  .comparison-panel.comparison-panel--showtime .comparison-identity strong { max-width: 125px; max-height: 18px; line-height: 18px; font-size: 12px; }
+  .comparison-panel.comparison-panel--showtime .comparison-identity span { display: block; font-size: 10px; letter-spacing: -.04em; white-space: nowrap; }
+  .comparison-panel.comparison-panel--showtime .compare-avatar { width: 29px; height: 29px; border-radius: 8px; font-size: 13px; }
+  .comparison-panel.comparison-panel--showtime .comparison-card-row { min-height: 99px; padding-top: 10px; padding-bottom: 6px; }
+  .comparison-panel.comparison-panel--showtime .showtime-card-host { --showtime-card-width: clamp(32px, 9.5vw, 46px); margin-left: -5px; }
+  .comparison-panel.comparison-panel--showtime .comparison-hand--primary .showtime-card-host { --showtime-card-width: clamp(39px, 11.4vw, 55px); }
+  .comparison-panel.comparison-panel--showtime.comparison-panel--spectator .showtime-card-host { --showtime-card-width: clamp(35px, 10.4vw, 50px); }
+  .comparison-panel.comparison-panel--showtime .comparison-result { min-height: 23px; gap: 4px; font-size: 11px; }
+  .comparison-panel.comparison-panel--showtime .comparison-result b { font-size: 10px; padding: 2px 4px; }
+  .comparison-panel.comparison-panel--showtime .comparison-vs { left: 53.7%; width: 31px; height: 46px; top: 53%; }
+  .comparison-panel.comparison-panel--showtime .comparison-vs::before { inset: 9px 1px; }
+  .comparison-panel.comparison-panel--showtime .comparison-vs strong { font-size: 12px; }
+  .comparison-panel.comparison-panel--showtime .comparison-vs > i { height: 17px; }
+  .comparison-panel.comparison-panel--showtime .comparison-win { top: 9px; min-height: 25px; padding: 3px 9px; gap: 4px; }
+  .comparison-panel.comparison-panel--showtime .comparison-win strong { font-size: 22px; }
+  .comparison-panel.comparison-panel--showtime .comparison-victory-crest, .comparison-panel.comparison-panel--showtime .comparison-victory-crest .club-victory-laurel { width: 126px; height: 49px; }
+  .comparison-panel.comparison-panel--showtime .comparison-victory-crest { top: 23px; }
+  .comparison-panel.comparison-panel--showtime .compare-progress { margin: 10px 0 6px; }
+  .comparison-panel.comparison-panel--showtime .compare-note { min-height: 14px; line-height: 14px; font-size: 10px; }
+  :root .compare-overlay .comparison-panel.comparison-panel--showtime .compare-close-button { width: 100%; margin-top: 9px; }
+}
+@media (max-width: 380px) {
+  .comparison-panel.comparison-panel--showtime .comparison-identity span { font-size: 9px; }
+  .comparison-panel.comparison-panel--showtime .comparison-card-row { min-height: 87px; }
+  .comparison-panel.comparison-panel--showtime .comparison-result { gap: 3px; font-size: 10px; }
+  .comparison-panel.comparison-panel--showtime .comparison-victory-crest, .comparison-panel.comparison-panel--showtime .comparison-victory-crest .club-victory-laurel { width: 112px; }
+}
+@media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+  :root .compare-overlay .comparison-panel.comparison-panel--showtime { width: min(100%, 760px); padding: 10px 16px; border-radius: 16px; }
+  .comparison-panel.comparison-panel--showtime .compare-modal-top { min-height: 22px; padding-bottom: 6px; font-size: 13px; }
+  .comparison-panel.comparison-panel--showtime .comparison-hands { gap: 26px; padding-top: 9px; }
+  .comparison-panel.comparison-panel--showtime .comparison-hand { padding: 37px 7px 5px; }
+  .comparison-panel.comparison-panel--showtime .comparison-identity { min-height: 30px; flex-direction: row; gap: 7px; text-align: left; }
+  .comparison-panel.comparison-panel--showtime .compare-avatar { width: 29px; height: 29px; font-size: 13px; }
+  .comparison-panel.comparison-panel--showtime .comparison-identity strong { font-size: 12px; line-height: 15px; }
+  .comparison-panel.comparison-panel--showtime .comparison-identity span { font-size: 9px; }
+  .comparison-panel.comparison-panel--showtime .comparison-card-row { min-height: 76px; padding-top: 7px; padding-bottom: 3px; }
+  .comparison-panel.comparison-panel--showtime .showtime-card-host { --showtime-card-width: 41px; margin-left: -6px; }
+  .comparison-panel.comparison-panel--showtime .comparison-hand--primary .showtime-card-host { --showtime-card-width: 47px; }
+  .comparison-panel.comparison-panel--showtime.comparison-panel--spectator .showtime-card-host { --showtime-card-width: 44px; }
+  .comparison-panel.comparison-panel--showtime .comparison-result { min-height: 21px; font-size: 11px; }
+  .comparison-panel.comparison-panel--showtime .comparison-victory-crest { top: 16px; }
+  .comparison-panel.comparison-panel--showtime .comparison-victory-crest, .comparison-panel.comparison-panel--showtime .comparison-victory-crest .club-victory-laurel { width: 125px; height: 43px; }
+  .comparison-panel.comparison-panel--showtime .comparison-win { top: 5px; min-height: 24px; padding: 3px 10px; }
+  .comparison-panel.comparison-panel--showtime .comparison-win strong { font-size: 20px; }
+  .comparison-panel.comparison-panel--showtime .comparison-vs { top: 52%; }
+  .comparison-panel.comparison-panel--showtime .compare-progress { margin: 7px 0 4px; }
+  .comparison-panel.comparison-panel--showtime .compare-note { min-height: 13px; line-height: 13px; font-size: 10px; }
+  :root .compare-overlay .comparison-panel.comparison-panel--showtime .compare-close-button { margin-top: 6px; min-height: 44px; width: min(100%, 260px); }
+}

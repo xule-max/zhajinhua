@@ -1,0 +1,25 @@
+.table-action-amount { position: absolute; width: 120px; margin-left: -60px; padding: 3px 8px; text-align: center; border: 1px solid #c9a76670; border-radius: 10px; background: #09291fef; color: #ffe2a0; box-shadow: 0 3px 12px #0005; font-size: 13px; font-weight: 600; line-height: 20px; white-space: nowrap; }
+.payout-motion-layer { position: fixed; inset: 0; z-index: 46; pointer-events: none; overflow: hidden; }
+.payout-flying-coin { box-shadow: inset 0 0 0 1px #b98525, 0 2px 3px #0005, 0 0 12px #efbd4775; }
+.payout-pot-ring, .payout-winner-ring { position: absolute; width: 68px; height: 68px; margin: -34px 0 0 -34px; border: 1px solid #f2d68d; border-radius: 50%; box-shadow: 0 0 14px #edbf5055, inset 0 0 14px #edbf5044; }
+.payout-winner-ring { width: 60px; height: 60px; margin: -30px 0 0 -30px; border-width: 2px; }
+.payout-score-notice { position: absolute; display: flex; align-items: baseline; gap: 7px; width: 150px; margin-left: -75px; justify-content: center; padding: 4px 9px; border: 1px solid #e3c77d; border-radius: 14px; color: #ffe5a0; background: #0b2c23f5; box-shadow: 0 4px 18px #0006, 0 0 18px #dbb96844; white-space: nowrap; }
+.payout-score-notice span { font-size: 12px; color: #d6c594; }
+.payout-score-notice strong { font-size: 20px; line-height: 26px; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) { .table-action-amount { font-size: 12px; padding: 2px 6px; } .payout-score-notice strong { font-size: 18px; line-height: 23px; } }
+
+.table-action-amount { border-color: #c9ad7770; border-radius: 7px; background: #101f2df2; color: #ead7ad; box-shadow: 0 3px 12px #0005, inset 0 1px 0 #fff1; }
+.bet-coin-layer .bet-flying-coin, .payout-motion-layer .bet-flying-coin { border: 0; background: transparent; box-shadow: none; padding: 0; overflow: visible; }
+.bet-coin-layer .bet-pot-arrival { color: #f0dfba; font-family: Georgia, 'Times New Roman', serif; text-shadow: 0 2px 5px #040b13, 0 0 10px #c9ad7733; font-size: 22px; font-weight: 500; }
+.bet-pot-seal { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 1px solid #dfc18b; border-radius: 50%; box-shadow: inset 0 0 0 4px #c9ad770d; }
+.bet-pot-seal::before, .bet-pot-seal::after { content: ''; position: absolute; inset: 5px; border: 1px solid #e3cca257; border-radius: 50%; }
+.bet-pot-seal::after { inset: -5px; border: 0; border-top: 1px solid #e3cca28a; border-bottom: 1px solid #e3cca28a; transform: rotate(45deg); }
+.payout-pot-ring, .payout-winner-ring { border-color: #dac08d; box-shadow: 0 0 12px #d2b57424, inset 0 0 12px #d2b57414; }
+.payout-pot-ring::after, .payout-winner-ring::after { content: ''; position: absolute; inset: -6px; border: 1px dashed #d5bc844d; border-radius: 50%; }
+.payout-winner-ring { border-width: 1.5px; }
+.payout-score-notice { padding: 6px 9px; border-color: #c9ad77; border-radius: 8px; color: #f6e6c1; background: linear-gradient(145deg, #253641f5, #0c1927f5); box-shadow: 0 5px 18px #0007, inset 0 1px 0 #ead9ae26; }
+.payout-score-notice::before { content: ''; position: absolute; inset: 3px; border: 1px solid #c9ad7730; border-radius: 5px; }
+.payout-score-notice .club-victory-laurel { width: 192px; height: 78px; }
+.payout-score-notice > span { position: relative; font-size: 11px; color: #afbac0; letter-spacing: .05em; }
+.payout-score-notice strong { position: relative; font: 500 24px/28px Georgia, 'Times New Roman', serif; font-variant-numeric: lining-nums tabular-nums; }
+@media (max-width: 600px) { .payout-score-notice strong { font-size: 21px; line-height: 24px; } .payout-score-notice .club-victory-laurel { width: 180px; } }
